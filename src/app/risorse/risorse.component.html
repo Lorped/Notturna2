@@ -59,6 +59,8 @@
                     <button  class="btn  btn-xs" (click)="mincontanti()" [disabled]="contanti<1"><i class="fa fa-minus"></i></button>
                     {{ contanti}}
                     <button class="btn  btn-xs" (click)="addcontanti()" [disabled]="contanti>999"><i class="fa fa-plus"></i></button>
+                    <input type="number" min="0" step="1" aria-label="Imposta contanti" style="width: 6em; margin-left: 1em;"
+                      [formControl]="contantiInput" (keydown.enter)="setcontanti()" (change)="setcontanti()">
                   </div>
                 </div>
               </mat-card>

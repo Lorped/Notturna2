@@ -460,6 +460,12 @@ export class SchedaService {
       idutente: idutente
     });
   }
+  setcontanti(idutente: number, contanti: number ) {
+    return this.http.post('https://www.roma-by-night.it/Notturna2/wsPHP/setcontanti.php',{
+      idutente: idutente,
+      contanti: contanti
+    });
+  }
   mincontanti(idutente: number  ) {
     return this.http.post('https://www.roma-by-night.it/Notturna2/wsPHP/mincontanti.php',{
       idutente: idutente

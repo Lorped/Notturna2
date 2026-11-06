@@ -59,6 +59,7 @@ export class RisorseComponent implements OnInit {
     });
   
     contanti = 0;
+    contantiInput = new FormControl<number | null>(null, [Validators.min(0)]);
   
     private adminservice = inject(AdminService);
     private schedaservice = inject(SchedaService);
@@ -83,6 +84,7 @@ export class RisorseComponent implements OnInit {
       (data: GetScheda) => {
         //console.log(data);
         this.contanti = data.user.contanti;
+        this.contantiInput.setValue(this.contanti);
         this.cdr.markForCheck();
       }
     );
@@ -164,15 +166,33 @@ export class RisorseComponent implements OnInit {
     this.schedaservice.addcontanti(this.idutente).subscribe(
       () => {
         this.contanti++;
+        this.contantiInput.setValue(this.contanti);
         this.cdr.markForCheck();
       }
     )
     
   }
+  setcontanti(){
+    const valore = Number(this.contantiInput.value);
+    if (this.contantiInput.value === null || this.contantiInput.invalid || !Number.isInteger(valore) || valore < 0 || valore === this.contanti) {
+      return;
+    }
+    this.schedaservice.setcontanti(this.idutente, valore).subscribe(
+      () => {
+        this.contanti = valore;
+        this.cdr.markForCheck();
+      }
+    );
+    this.contanti = valore;
+    this.contantiInput.reset();
+    this.contantiInput.setValue(this.contanti);
+    this.cdr.markForCheck();
+  }
   mincontanti(){
     this.schedaservice.mincontanti(this.idutente).subscribe(
       () => {    
         this.contanti--;
+        this.contantiInput.setValue(this.contanti);
         this.cdr.markForCheck();
       }
     )
