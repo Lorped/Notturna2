@@ -23,7 +23,7 @@ include ('db2.inc.php'); //MYSQLI//
 
   $nome=$_GET['nome'];
 
-  $MySql = "SELECT * FROM utente WHERE nome='$nome'";
+  $MySql = "SELECT 1 FROM utente WHERE nome='$nome' LIMIT 1";
   $Result = mysqli_query($db, $MySql);
   if ( $res = mysqli_fetch_array($Result) )  {
   	$out = "OK" ;

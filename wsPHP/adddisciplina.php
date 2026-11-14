@@ -34,21 +34,16 @@ $iddisciplina = $request -> iddisciplina;
 
 if ( isset($postdata) && $idutente != "" && $iddisciplina != "" ) {
 
-  $MySql = "SELECT * FROM discipline
+  $MySql = "SELECT livello, nomedisc FROM discipline
     LEFT JOIN discipline_main on discipline_main.iddisciplina = discipline.iddisciplina
     WHERE discipline.iddisciplina = $iddisciplina AND idutente = $idutente";
   $Result = mysqli_query($db, $MySql);
   $res = mysqli_fetch_array ($Result);
 
-  $DiClan = $res['DiClan'];
   $livello = $res['livello'];
   $nomedisc = $res['nomedisc'];
 
-  if ( $DiClan == 'S') {
-    $spesapx = 1;
-  } else {
-    $spesapx = 1 ;
-  }
+  $spesapx = 1;
 
   $MySql = "UPDATE discipline SET livello = livello + 1
     WHERE idutente = $idutente and iddisciplina = $iddisciplina" ;

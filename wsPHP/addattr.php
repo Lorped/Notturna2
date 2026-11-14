@@ -24,30 +24,31 @@ require_once __DIR__ . '/db2.inc.php'; // mysqli//
 $postdata = file_get_contents("php://input");
 $request = json_decode($postdata);
 
-$idutente = $request -> idutente;
-$attributo = $request -> attributo;
-$au = $request -> au;
+$idutente = filter_var($request->idutente ?? null, FILTER_VALIDATE_INT);
+$attributo = $request->attributo ?? null;
+$au = $request->au ?? null;
+$attributi = [
+  'forza', 'destrezza', 'attutimento', 'carisma', 'persuasione',
+  'saggezza', 'percezione', 'prontezza', 'intelligenza'
+];
 
-
-//$nome = "lorenzo";
-//$password = "lor11ped";
-//$postdata = 1;
-
-
-if ( isset($postdata) && $idutente != "" && $attributo != "" ) {
+if ($idutente !== false && $idutente > 0 && in_array($attributo, $attributi, true)) {
 
 	$MySql = "SELECT $attributo as aa FROM personaggio
     WHERE idutente =  $idutente" ;
 	$Result = mysqli_query($db, $MySql);
 
   $res = mysqli_fetch_array($Result);
+  if (!$res) {
+    http_response_code(404);
+    echo json_encode(['error' => 'Personaggio non trovato']);
+    exit;
+  }
 
-  $livello = $res['aa'];
   $newlivello = $res['aa'] + 1;
 
-  //$spesapx = $newlivello * 2;
-
-  $MySql = "UPDATE personaggio SET $attributo = $livello + 1
+  $spesapx = $au == 'A' ? 0 : 1;
+  $MySql = "UPDATE personaggio SET $attributo = $attributo + 1, xpspesi = xpspesi + $spesapx
     WHERE idutente = $idutente";
   $Result = mysqli_query($db, $MySql);
 
@@ -56,11 +57,6 @@ if ( isset($postdata) && $idutente != "" && $attributo != "" ) {
 
   if ( $au == 'A') {
     $Azione = 'ADMIN '.$Azione;
-    $costo=0;
-  } else {
-    $MySql = "UPDATE personaggio SET xpspesi = xpspesi + 1
-    WHERE idutente = $idutente";
-    $Result = mysqli_query($db, $MySql);
   }
 
 
@@ -68,7 +64,7 @@ if ( isset($postdata) && $idutente != "" && $attributo != "" ) {
 
 
   $MySql = "INSERT INTO logpx (idutente, px, Azione )
-    VALUES ( $idutente, 1 , '$Azione' ) ";
+    VALUES ( $idutente, $spesapx , '$Azione' ) ";
   $Result = mysqli_query($db, $MySql);
   
 

@@ -23,7 +23,7 @@ require_once __DIR__ . '/db2.inc.php';  //MYSQLI//
 
   $email=$_GET['email'];
 
-  $MySql = "SELECT * FROM utente WHERE email='$email'";
+  $MySql = "SELECT 1 FROM utente WHERE email='$email' LIMIT 1";
   $Result = mysqli_query($db, $MySql);
   if ( $res = mysqli_fetch_array($Result) )  {
   	$out = "OK" ;

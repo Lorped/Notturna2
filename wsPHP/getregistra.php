@@ -42,7 +42,15 @@ while ( $res = mysqli_fetch_array($Result,MYSQLI_ASSOC)   ) {
 }
 
 $skill = [];
-$MySql = "SELECT *  FROM skill_main WHERE tipologia = 0 and subskill = 0 ORDER BY nomeskill";
+$subskillPerSkill = [];
+$MySql = "SELECT *, 0 as livello, 0 as max FROM skill_main
+	WHERE tipologia = 0 AND subskill != 0 ORDER BY nomeskill";
+$Result = mysqli_query($db, $MySql);
+while ($res = mysqli_fetch_array($Result, MYSQLI_ASSOC)) {
+	$subskillPerSkill[$res['subskill']][] = $res;
+}
+
+$MySql = "SELECT * FROM skill_main WHERE tipologia = 0 and subskill = 0 ORDER BY nomeskill";
 $Result = mysqli_query($db, $MySql);
 while ( $res = mysqli_fetch_array($Result,MYSQLI_ASSOC)   ) {
 	$idskill =$res['idskill'];
@@ -50,22 +58,13 @@ while ( $res = mysqli_fetch_array($Result,MYSQLI_ASSOC)   ) {
 	$subskill = 0;
 	$livello = 0;
 	$tipologia = 0;
-	$susbkill2 = [];
-
-	$MySql2 = "SELECT * , 0 as livello , 0 as max  FROM skill_main WHERE tipologia = 0 and subskill = $idskill ORDER BY nomeskill";
-	$Result2 = mysqli_query($db, $MySql2);
-	while ( $res2 = mysqli_fetch_array($Result2,MYSQLI_ASSOC)   ){
-		$susbkill2[] = $res2;
-	}
-
-
 	$skill[] = [
 		'idskill' => $idskill,
 		'nomeskill' => $nomeskill,
 		'livello' => $livello,
 		'subskill' => $subskill,
 		'tipologia' => $tipologia,
-		'subskill2' => $susbkill2
+		'subskill2' => $subskillPerSkill[$idskill] ?? []
 	];
 }
 

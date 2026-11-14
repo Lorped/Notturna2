@@ -33,7 +33,7 @@ $idutente = $request -> idutente;
 
 if ( isset($postdata) && $idutente != ""  ) {
 
-  $MySql = "SELECT * FROM personaggio
+  $MySql = "SELECT bloodp FROM personaggio
     WHERE idutente = $idutente";
   $Result = mysqli_query($db, $MySql);
   $res = mysqli_fetch_array ($Result);

@@ -40,6 +40,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
   /*** skill **/
 
   $skill = [];
+  $subskillPerSkill = [];
+  $MySql = "SELECT idskill, nomeskill, subskill FROM skill_main
+    WHERE subskill != 0 ORDER BY nomeskill";
+  $Result = mysqli_query($db, $MySql);
+  while ($res = mysqli_fetch_array($Result, MYSQLI_ASSOC)) {
+    $subskillPerSkill[$res['subskill']][] = $res;
+  }
+
   $MySql = "SELECT idskill, nomeskill  FROM skill_main 
   	WHERE (tipologia=0 ) and subskill=0 ORDER BY nomeskill" ;
   $Result = mysqli_query($db, $MySql);
@@ -47,18 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
 	$xidskill = $res['idskill'];
 	$xnomeskill = $res['nomeskill'];
 
-	$subskill2 = [];
-	
-	$Mysql2 = "SELECT idskill, nomeskill  , subskill FROM skill_main
-	where subskill = $xidskill ORDER BY nomeskill" ;
-	$Result2 = mysqli_query($db, $Mysql2);
-	while ( $res2 = mysqli_fetch_array($Result2,MYSQLI_ASSOC)   ) {	
-		$subskill2[] =  $res2;
-	}
 	$skill[] = [
 		'idskill' => $xidskill,
 		'nomeskill' => $xnomeskill,
-		'subskill2' => $subskill2
+		'subskill2' => $subskillPerSkill[$xidskill] ?? []
 	];	
   }
 

@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
   exit(0);
 }
 
-include ('db2.inc.php'); //MYSQLI//
+require_once __DIR__ . '/db2.inc.php'; //MYSQLI//
 
 
 $postdata = file_get_contents("php://input");
@@ -33,7 +33,7 @@ $idutente = $request -> idutente;
 
 if ( isset($postdata) && $idutente != ""  ) {
 
-  $MySql = "SELECT * FROM personaggio
+  $MySql = "SELECT fdvmax FROM personaggio
     WHERE idutente = $idutente";
   $Result = mysqli_query($db, $MySql);
   $res = mysqli_fetch_array ($Result);

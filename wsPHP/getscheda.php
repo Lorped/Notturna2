@@ -239,6 +239,18 @@ function controlla_legami (int $idutente, mysqli $db) {
   /*** skill **/
 
   $skill = [];
+  $subskillPerSkill = [];
+  $MySql = "SELECT skill_main.idskill, livello, nomeskill, tipologia, skill_main.subskill
+    FROM skill_main
+    LEFT JOIN skill ON skill_main.idskill = skill.idskill AND skill.idutente = '$idutente'
+    WHERE tipologia = 0 AND skill_main.subskill != 0 ORDER BY nomeskill";
+  $Result = mysqli_query($db, $MySql);
+  while ($res = mysqli_fetch_array($Result, MYSQLI_ASSOC)) {
+    $parent = $res['subskill'];
+    unset($res['subskill']);
+    $subskillPerSkill[$parent][] = $res;
+  }
+
   $MySql = "SELECT skill_main.idskill, livello, nomeskill, tipologia  FROM skill_main
     LEFT JOIN skill ON skill_main.idskill = skill.idskill AND skill.idutente = '$idutente'
     WHERE tipologia = 0 and skill_main.subskill = 0  ORDER BY nomeskill" ;
@@ -250,22 +262,13 @@ function controlla_legami (int $idutente, mysqli $db) {
     $subskill = 0;
     $tipologia = 0;
 
-    $subskill2 = [];
-    $MySql2= "SELECT skill_main.idskill, livello, nomeskill, tipologia  FROM skill_main
-    LEFT JOIN skill ON skill_main.idskill = skill.idskill AND skill.idutente = '$idutente'
-    WHERE tipologia = 0 and skill_main.subskill = '$idskill'  ORDER BY nomeskill";
-    $Result2 = mysqli_query($db, $MySql2);
-    while ( $res2 = mysqli_fetch_array($Result2,MYSQLI_ASSOC)   ) {
-      $subskill2[] = $res2;
-    }
-
     $skill[] = [
 		  'idskill' => $idskill,
 		  'nomeskill' => $nomeskill,
 		  'livello' => $livello,
       'tipologia' => $tipologia,
 		  'subskill' => $subskill,
-		  'subskill2' => $subskill2
+		  'subskill2' => $subskillPerSkill[$idskill] ?? []
 	  ];
     
   }
@@ -330,14 +333,10 @@ function controlla_legami (int $idutente, mysqli $db) {
 
 
   /***  PF **/
-  $Mysql="SELECT attutimento FROM personaggio WHERE idutente=$idutente";
-  $Result=mysqli_query($db, $Mysql);
-  if ( $res=mysqli_fetch_array($Result)) {
-    $attutimento=$res['attutimento'];
-  }
+  $attutimento = $user['attutimento'];
 
 	$robustezza = 0;
-  $Mysql="SELECT * FROM discipline WHERE iddisciplina = 12 and idutente=$idutente";
+  $Mysql="SELECT livello, focus FROM discipline WHERE iddisciplina = 12 and idutente=$idutente";
   $Result=mysqli_query($db, $Mysql);
   if ( $res=mysqli_fetch_array($Result)) {
     $robustezza=$res['livello'];
@@ -345,7 +344,7 @@ function controlla_legami (int $idutente, mysqli $db) {
   }
 
 	$schivare = 0 ;
-  $Mysql="SELECT * FROM skill WHERE idskill = 47 and idutente=$idutente";
+  $Mysql="SELECT livello FROM skill WHERE idskill = 47 and idutente=$idutente";
   $Result=mysqli_query($db, $Mysql);
   if ( $res=mysqli_fetch_array($Result)) {
     $schivare=$res['livello'];
@@ -353,7 +352,7 @@ function controlla_legami (int $idutente, mysqli $db) {
 
   $pf = (3+$attutimento)*2 + $robustezza + $schivare ;
 
-  $Mysql="SELECT * FROM poteri WHERE idpotere = 70 and idutente=$idutente";
+  $Mysql="SELECT 1 FROM poteri WHERE idpotere = 70 and idutente=$idutente LIMIT 1";
   $Result=mysqli_query($db, $Mysql);
   if ( $res=mysqli_fetch_array($Result)) {
     $pf = $pf + $robustezza + 5 ;
@@ -364,7 +363,7 @@ function controlla_legami (int $idutente, mysqli $db) {
 
   }
 
-  $Mysql="SELECT * FROM poteri WHERE idpotere = 74 and idutente=$idutente";
+  $Mysql="SELECT 1 FROM poteri WHERE idpotere = 74 and idutente=$idutente LIMIT 1";
   $Result=mysqli_query($db, $Mysql);
   if ( $res=mysqli_fetch_array($Result)) {
     $pf = $pf + 5 ;   //Resilienza già +5

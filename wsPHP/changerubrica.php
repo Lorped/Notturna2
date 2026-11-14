@@ -24,8 +24,8 @@ $request = json_decode($postdata);
 $idrubrica = $request -> idrubrica;
 $contatto = mysqli_real_escape_string($db, $request -> contatto);
 
-$cell = $request -> cell;
-$home = $request -> home;
+$cell = filter_var($request->cell ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+$home = filter_var($request->home ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
 $note = mysqli_real_escape_string($db, $request -> note);
 
 if ( isset($postdata) && $idrubrica != ""  ) {
@@ -34,10 +34,13 @@ if ( isset($postdata) && $idrubrica != ""  ) {
 
 
 
-	if ($cell == "") $cell = 0;
-	if ($home == "") $home = 0;
-
-
+	if ($cell === null || $home === null) {
+		http_response_code(400);
+		echo json_encode(['error' => 'Valori cell o home non validi']);
+		exit;
+	}
+	$cell = (int) $cell;
+	$home = (int) $home;
 
 	$MySql = "UPDATE rubrica SET  contatto = '$contatto' , cell = $cell,  home = $home,  note = '$note'
 			WHERE idrubrica = $idrubrica  ";

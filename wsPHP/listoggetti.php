@@ -40,7 +40,16 @@ require_once __DIR__ . '/db2.inc.php';  //MYSQLI //
 
 		$idoggetto = $res['idoggetto'];
 
-		$MySql2 = "SELECT * from cond_oggetti WHERE cond_oggetti.idoggetto = $idoggetto ";
+		$MySql2 = "SELECT cond_oggetti.*, skill_main.nomeskill AS nome_skill,
+			discipline_main.nomedisc AS nome_disciplina, poteri_main.nomepotere AS nome_potere
+			FROM cond_oggetti
+			LEFT JOIN skill_main ON cond_oggetti.tipocond IN ('S', 'SS', 'X')
+				AND skill_main.idskill = cond_oggetti.tabcond
+			LEFT JOIN discipline_main ON cond_oggetti.tipocond = 'D'
+				AND discipline_main.iddisciplina = cond_oggetti.tabcond
+			LEFT JOIN poteri_main ON cond_oggetti.tipocond = 'P'
+				AND poteri_main.idpotere = cond_oggetti.tabcond
+			WHERE cond_oggetti.idoggetto = $idoggetto";
 		$Result2 = mysqli_query($db, $MySql2);
 
 		$condizioni = [];
@@ -55,28 +64,17 @@ require_once __DIR__ . '/db2.inc.php';  //MYSQLI //
 				case 'S':
 				case 'SS':
 				case 'X':
-					$ids=$res2['tabcond'];
-					$Mysqlx = "SELECT nomeskill FROM skill_main WHERE idskill = $ids";
-					$Resultx = mysqli_query($db, $Mysqlx);
-					$resx = mysqli_fetch_array($Resultx);
-					$cond = $resx['nomeskill'];
+					$cond = $res2['nome_skill'];
 					break;
 				case 'D':
-					$ids=$res2['tabcond'];
-					$Mysqlx="SELECT nomedisc FROM discipline_main WHERE iddisciplina = $ids";
-					$Resultx = mysqli_query($db, $Mysqlx);
-					$resx = mysqli_fetch_array($Resultx);
-					$cond = $resx['nomedisc'];
+					$cond = $res2['nome_disciplina'];
 					break;
 				case 'P':
-					$ids=$res2['tabcond'];
-					$Mysqlx="SELECT nomepotere FROM poteri_main WHERE idpotere = $ids";
-					$Resultx = mysqli_query($db, $Mysqlx);
-					$resx = mysqli_fetch_array($Resultx);
-					$cond = $resx['nomepotere'];
+					$cond = $res2['nome_potere'];
 					break;
 			}
 
+			unset($res2['nome_skill'], $res2['nome_disciplina'], $res2['nome_potere']);
 			$res2['tipocond'] = $cond;
 
 			if ( $res2['risp'] != '') {
