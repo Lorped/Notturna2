@@ -30,12 +30,24 @@ export class Discipline {
   nomedisc = '';
 }
 
+export class VieT {
+  idtaum = 0;
+  nometaum = '';
+}
+
+export class VieN {
+  idnecro = 0;
+  nomenecro = '';
+}
+
 interface GetCondizioni {
   skill: Skill[];
   otherskill: Skill[];
   poteri: Poteri[];
   attributi: Attributi[];
   discipline: Discipline[];
+  vieT: VieT[];
+  vieN: VieN[];
 }
 
 interface GetUnpaired {
@@ -79,6 +91,16 @@ export class CambiaoggComponent implements OnInit {
     Validators.max(10),
     Validators.min(1)
   ]);
+  valcondVT = new UntypedFormControl('', [
+    Validators.required,
+    Validators.max(10),
+    Validators.min(1)
+  ]);
+  valcondVN = new UntypedFormControl('', [
+    Validators.required,
+    Validators.max(10),
+    Validators.min(1)
+  ]);
   valcondSS = new UntypedFormControl('', [
     Validators.required,
     Validators.max(10),
@@ -101,12 +123,17 @@ export class CambiaoggComponent implements OnInit {
 
   subskill: SubSkill[] = [];
 
+  vieT: VieT[] = [];
+  vieN: VieN[] = [];
+
   tabcondA = '';
   tabcondS = '';
   tabcondSS = '';
   tabcondX = '';
   tabcondP = '';
   tabcondD = '';
+  tabcondVT = '';
+  tabcondVN = '';
 
   descrizioneA = '';
   descrizioneS = '';
@@ -114,6 +141,8 @@ export class CambiaoggComponent implements OnInit {
   descrizioneX  = ''; //altri skill
   descrizioneP = '';
   descrizioneD = '';
+  descrizioneVT = '';
+  descrizioneVN = '';
 
   idoggetto = 0;
   nomeoggettoIniziale = '';
@@ -128,6 +157,8 @@ export class CambiaoggComponent implements OnInit {
   quandoSS = 'x';
   quandoX = 'x';
   quandoD = 'x';
+  quandoVT = 'x';
+  quandoVN = 'x';
   quandoP = 'x';
   quando: { id: string, nome: string }[] = [
     {id: 'x', nome: 'Sempre'} ,
@@ -161,6 +192,8 @@ export class CambiaoggComponent implements OnInit {
         this.poteri = data.poteri;
         this.attributi = data.attributi;
         this.discipline = data.discipline;
+        this.vieT = data.vieT;
+        this.vieN = data.vieN;
         this.cdr.markForCheck();
       }
     );
@@ -276,6 +309,30 @@ export class CambiaoggComponent implements OnInit {
         }
         risp = this.quandoD;
         break;
+      case 'VT':
+        tipocond = 'VT';
+        vc = this.valcondVT.value;
+        tc = this.tabcondVT;
+        desc = this.descrizioneVT;
+        for ( const aa of this.vieT) {
+          if ( aa.idtaum === Number(tc) ){
+            mytipocond = aa.nometaum;
+          }
+        }
+        risp = this.quandoVT;
+        break;  
+      case 'VN':
+        tipocond = 'VN';
+        vc = this.valcondVN.value;
+        tc = this.tabcondVN;
+        desc = this.descrizioneVN;
+        for ( const aa of this.vieN) {
+          if ( aa.idnecro === Number(tc) ){
+            mytipocond = aa.nomenecro;
+          }
+        }
+        risp = this.quandoVN;
+        break;              
     }
 
     //console.log( "prima di adminservice.addcondizione: ", tipocond, tc, vc, desc, risp, mysubskill);
@@ -311,6 +368,8 @@ export class CambiaoggComponent implements OnInit {
     this.tabcondX = '';
     this.tabcondP = '';
     this.tabcondD = '';
+    this.tabcondVT = '';
+    this.tabcondVN = '';
 
     this.descrizioneA = '';
     this.descrizioneS = '';
@@ -319,10 +378,14 @@ export class CambiaoggComponent implements OnInit {
     this.descrizioneX = '';
     this.descrizioneP = '';
     this.descrizioneD = '';
+    this.descrizioneVT = '';
+    this.descrizioneVN = '';
     this.valcondA.setValue('');
     this.valcondS.setValue('');
     this.valcondSS.setValue('');
     this.valcondD.setValue('');
+    this.valcondVT.setValue('');
+    this.valcondVN.setValue('');
     this.valcondX.setValue('');
 
     this.subskill = [];

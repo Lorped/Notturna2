@@ -41,7 +41,9 @@ require_once __DIR__ . '/db2.inc.php';  //MYSQLI //
 		$idoggetto = $res['idoggetto'];
 
 		$MySql2 = "SELECT cond_oggetti.*, skill_main.nomeskill AS nome_skill,
-			discipline_main.nomedisc AS nome_disciplina, poteri_main.nomepotere AS nome_potere
+			discipline_main.nomedisc AS nome_disciplina, poteri_main.nomepotere AS nome_potere,
+			necromanzie_main.nomenecro AS nome_necro,
+			taumaturgie_main.nometaum AS nome_taum
 			FROM cond_oggetti
 			LEFT JOIN skill_main ON cond_oggetti.tipocond IN ('S', 'SS', 'X')
 				AND skill_main.idskill = cond_oggetti.tabcond
@@ -49,6 +51,10 @@ require_once __DIR__ . '/db2.inc.php';  //MYSQLI //
 				AND discipline_main.iddisciplina = cond_oggetti.tabcond
 			LEFT JOIN poteri_main ON cond_oggetti.tipocond = 'P'
 				AND poteri_main.idpotere = cond_oggetti.tabcond
+			LEFT JOIN taumaturgie_main ON cond_oggetti.tipocond = 'VT'
+				AND taumaturgie_main.idtaum = cond_oggetti.tabcond
+			LEFT JOIN necromanzie_main ON cond_oggetti.tipocond = 'VN'
+				AND necromanzie_main.idnecro = cond_oggetti.tabcond
 			WHERE cond_oggetti.idoggetto = $idoggetto";
 		$Result2 = mysqli_query($db, $MySql2);
 
@@ -69,12 +75,18 @@ require_once __DIR__ . '/db2.inc.php';  //MYSQLI //
 				case 'D':
 					$cond = $res2['nome_disciplina'];
 					break;
+				case 'VN':
+					$cond = $res2['nome_necro'];
+					break;
+				case 'VT':
+					$cond = $res2['nome_taum'];
+					break;
 				case 'P':
 					$cond = $res2['nome_potere'];
 					break;
 			}
 
-			unset($res2['nome_skill'], $res2['nome_disciplina'], $res2['nome_potere']);
+			unset($res2['nome_skill'], $res2['nome_disciplina'], $res2['nome_potere'], $res2['nome_necro'], $res2['nome_taum']);
 			$res2['tipocond'] = $cond;
 
 			if ( $res2['risp'] != '') {

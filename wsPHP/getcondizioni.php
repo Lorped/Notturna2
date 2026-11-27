@@ -88,6 +88,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
 		$poteri[] =  $res;
 	}
 
+	/*** VIE **/
+	$vieT = [];
+	$MySql = "SELECT idtaum, nometaum FROM taumaturgie_main WHERE clanesclusivo = 7";
+	$Result = mysqli_query($db, $MySql);
+	while ( $res = mysqli_fetch_array($Result,MYSQLI_ASSOC)   ) {
+		$vieT[] =  $res;
+	}
+		/*** VIE **/
+	$vieN = [];
+	$MySql = "SELECT idnecro, nomenecro FROM necromanzie_main WHERE clanesclusivo = 11";
+	$Result = mysqli_query($db, $MySql);
+	while ( $res = mysqli_fetch_array($Result,MYSQLI_ASSOC)   ) {
+		$vieN[] =  $res;
+	}
 
 
   $output = [
@@ -95,7 +109,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
    	"skill" => $skill,
 	"otherskill" => $otherskill,
 	"discipline" => $discipline,
-	"poteri" => $poteri
+	"poteri" => $poteri,
+	"vieT" => $vieT,
+	"vieN" => $vieN
   ];
 
 	header("HTTP/1.1 200 OK");

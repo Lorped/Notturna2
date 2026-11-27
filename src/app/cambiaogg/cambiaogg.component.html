@@ -387,6 +387,91 @@
             </div>
           </div>
 
+
+          <div class="columns" >
+            <div class="column is-1">
+              &nbsp;
+            </div>
+            <div class="column is-2">
+              <mat-form-field appearance="fill" style="size: 75%; display: block;">
+                <mat-label>Scegli Via Taum.</mat-label>
+                <mat-select   [(value)]="tabcondVT" >
+                  @for (i of vieT; track i) {
+                    <mat-option [value]="i.idtaum">{{i.nometaum}}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="column is-1">
+              <mat-form-field appearance="fill" style="size: 100%; display: block;">
+                <input matInput [formControl]="valcondVT" placeholder="Min." type="text" pattern="\d*">
+              </mat-form-field>
+            </div>
+            <div class="column is-1">
+              @if (item.oggetto.ifdomanda===1) {
+                <mat-radio-group [(ngModel)]="quandoVT" >
+                  @for (tipo of quando; track tipo) {
+                    <mat-radio-button  class="example-radio-button"  [value]="tipo.id">
+                      {{tipo.nome}}
+                    </mat-radio-button>
+                  }
+                </mat-radio-group>
+              }
+            </div>
+            <div class="column is-5">
+              <mat-form-field appearance="fill" class="full">
+                <mat-label>Descrizione</mat-label>
+                <textarea matInput [(ngModel)]="descrizioneVT"></textarea>
+              </mat-form-field>
+            </div>
+            <div class="column is-2">
+              <button  mat-raised-button color="primary" (click)="addcond('VT')" [disabled]=" !(valcondVT.errors===null) || descrizioneVT==='' || tabcondVT==='' ">Aggiungi</button>
+            </div>
+          </div>      
+
+          <div class="columns" >
+            <div class="column is-1">
+              &nbsp;
+            </div>
+            <div class="column is-2">
+              <mat-form-field appearance="fill" style="size: 75%; display: block;">
+                <mat-label>Scegli Via Necro.</mat-label>
+                <mat-select   [(value)]="tabcondVN" >
+                  @for (i of vieN; track i) {
+                    <mat-option [value]="i.idnecro">{{i.nomenecro}}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="column is-1">
+              <mat-form-field appearance="fill" style="size: 100%; display: block;">
+                <input matInput [formControl]="valcondVN" placeholder="Min." type="text" pattern="\d*">
+              </mat-form-field>
+            </div>
+            <div class="column is-1">
+              @if (item.oggetto.ifdomanda===1) {
+                <mat-radio-group [(ngModel)]="quandoVN" >
+                  @for (tipo of quando; track tipo) {
+                    <mat-radio-button  class="example-radio-button"  [value]="tipo.id">
+                      {{tipo.nome}}
+                    </mat-radio-button>
+                  }
+                </mat-radio-group>
+              }
+            </div>
+            <div class="column is-5">
+              <mat-form-field appearance="fill" class="full">
+                <mat-label>Descrizione</mat-label>
+                <textarea matInput [(ngModel)]="descrizioneVN"></textarea>
+              </mat-form-field>
+            </div>
+            <div class="column is-2">
+              <button  mat-raised-button color="primary" (click)="addcond('VN')" [disabled]=" !(valcondVN.errors===null) || descrizioneVN==='' || tabcondVN==='' ">Aggiungi</button>
+            </div>
+          </div>          
+
+
+
           <div class="columns" >
             <div class="column is-1">
               &nbsp;
